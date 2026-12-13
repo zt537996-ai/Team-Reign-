@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة التقديمات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --bg-dark: #0f0f13;
+            --bg-card: #18181f;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: #272732;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* الشريط العلوي */
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .site-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            background: var(--bg-dark);
+        }
+
+        .site-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            user-select: none;
+            cursor: default;
+        }
+
+        /* القوائم الأربع */
+        nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-item {
+            background: var(--bg-dark);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 10px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* بنر الموقع */
+        .site-banner-wrap {
+            width: 100%;
+            height: 170px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+            background: var(--bg-card);
+        }
+
+        .site-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-right: 4px solid var(--primary);
+            padding-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-danger { background: #dc2626; }
+        .btn-success { background: #16a34a; }
+        .btn-small { width: auto; padding: 6px 12px; font-size: 0.85rem; margin-top: 0; }
+
+        .hidden { display: none !important; }
+
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .admin-tab {
+            flex: 1;
+            padding: 8px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+        }
+
+        .list-item {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .status-pending { background: #eab30822; color: #eab308; }
+        .status-accepted { background: #22c55e22; color: #22c55e; }
+        .status-rejected { background: #ef444422; color: #ef4444; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <img id="displayAvatar" class="site-avatar hidden" alt="أفاتار الموقع">
+            <div class="site-title" id="displaySiteName">بوابة التقديمات</div>
+        </div>
+        <nav id="navCategories"></nav>
+    </header>
+
+    <div class="container">
+        <!-- بنر الموقع -->
+        <div id="bannerWrapper" class="site-banner-wrap hidden">
+            <img id="displayBanner" class="site-banner" alt="بنر الموقع">
+        </div>
+
+        <!-- واجهة الزائر -->
+        <div id="visitorView" class="card">
+            <h2 id="currentCategoryTitle">اختر قسماً</h2>
+            <form id="ticketForm" onsubmit="submitTicket(event)">
+                <div class="form-group">
+                    <label>يوزرك في الديسكورد</label>
+                    <input type="text" id="discordUser" required placeholder="اكتب يوزرك هنا...">
+                </div>
+                <div id="dynamicQuestions"></div>
+                <button type="submit" class="btn">إرسال الطلب 🚀</button>
+            </form>
+        </div>
+
+        <!-- لوحة تحكم المالك (مخفية تماماً) -->
+        <div id="adminPanel" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h2 style="margin:0;">لوحة تحكم المالك</h2>
+                <button class="btn btn-danger btn-small" onclick="closeAdmin()">خروج</button>
+            </div>
+
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="switchAdminTab(this, 'tickets')">الطلبات الواردة</div>
+                <div class="admin-tab" onclick="switchAdminTab(this, 'categories')">الأقسام والأسئلة</div>
+                <div class="admin-tab" onclick="switchAdminTab(this, 'settings')">الإعدادات والملاك</div>
+            </div>
+
+            <div id="tab-tickets">
+                <div id="ticketsList"></div>
+            </div>
+
+            <div id="tab-categories" class="hidden">
+                <div class="form-group">
+                    <label>إضافة قائمة جديدة (قسم)</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="newCatName" placeholder="مثلاً: تقديم مصمم">
+                        <button class="btn btn-small" onclick="addCategory()">إضافة</button>
+                    </div>
+                </div>
+                <hr style="border-color: var(--border); margin: 15px 0;">
+                <div id="adminCategoriesList"></div>
+            </div>
+
+            <div id="tab-settings" class="hidden">
+                <div class="form-group">
+                    <label>تغيير اسم الموقع / وضع اسم جديد</label>
+                    <input type="text" id="editSiteName" placeholder="اكتب اسم الموقع الجديد..." onchange="updateSettings()">
+                </div>
+                <div class="form-group">
+                    <label>رابط بنر الموقع</label>
+                    <input type="url" id="editBannerUrl" placeholder="https://example.com/banner.png" onchange="updateSettings()">
+                </div>
+                <div class="form-group">
+                    <label>رابط أفاتار الموقع</label>
+                    <input type="url" id="editAvatarUrl" placeholder="https://example.com/avatar.png" onchange="updateSettings()">
+                </div>
+                <div class="form-group">
+                    <label>لون الموقع الأساسي</label>
+                    <input type="color" id="editPrimaryColor" style="height:45px; padding:4px;" onchange="updateSettings()">
+                </div>
+                <hr style="border-color: var(--border); margin: 15px 0;">
+                <div class="form-group">
+                    <label>إضافة مالك إضافي (رمز دخول جديد)</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="newOwnerCode" placeholder="اكتب رمز سري للمالك الجديد">
+                        <button class="btn btn-small" onclick="addOwner()">إضافة مالك</button>
+                    </div>
+                </div>
+                <div id="ownersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const defaultData = {
+            siteName: "بوابة التقديمات",
+            bannerUrl: "",
+            avatarUrl: "",
+            primaryColor: "#7c3aed",
+            owners: ["1414"],
+            categories: [
+                {
+                    id: 1,
+                    name: "تقديم مصمم",
+                    webhook: "",
+                    questions: ["كم خبرتك في التصميم؟", "حط رابط أعمالك"]
+                },
+                {
+                    id: 2,
+                    name: "تقديم إداري",
+                    webhook: "",
+                    questions: ["كم عمرك؟", "كم ساعة تتفاعل يومياً؟", "هل سبق وكنت إداري؟"]
+                },
+                {
+                    id: 3,
+                    name: "دعم فني",
+                    webhook: "",
+                    questions: ["وش مشكلتك بالتفصيل؟"]
+                },
+                {
+                    id: 4,
+                    name: "شكاوى واقتراحات",
+                    webhook: "",
+                    questions: ["اكتب شكواك أو اقتراحك هنا"]
+                }
+            ],
+            tickets: []
+        };
+
+        let appData = JSON.parse(localStorage.getItem('discordTicketSystem_v2')) || defaultData;
+        if (!appData.owners || appData.owners.length === 0) {
+            appData.owners = ["1414"];
+        }
+        let activeCategoryId = appData.categories[0]?.id || null;
+
+        function saveData() {
+            localStorage.setItem('discordTicketSystem_v2', JSON.stringify(appData));
+            applyTheme();
+        }
+
+        function applyTheme() {
+            document.documentElement.style.setProperty('--primary', appData.primaryColor || '#7c3aed');
+            const siteName = (appData.siteName || 'بوابة التقديمات').trim();
+            document.getElementById('displaySiteName').innerText = siteName;
+            document.title = siteName;
+
+            const bannerWrap = document.getElementById('bannerWrapper');
+            const bannerImg = document.getElementById('displayBanner');
+            if (appData.bannerUrl && appData.bannerUrl.trim()) {
+                bannerImg.src = appData.bannerUrl.trim();
+                bannerWrap.classList.remove('hidden');
+            } else {
+                bannerImg.removeAttribute('src');
+                bannerWrap.classList.add('hidden');
+            }
+
+            const avatarImg = document.getElementById('displayAvatar');
+            if (appData.avatarUrl && appData.avatarUrl.trim()) {
+                avatarImg.src = appData.avatarUrl.trim();
+                avatarImg.classList.remove('hidden');
+            } else {
+                avatarImg.removeAttribute('src');
+                avatarImg.classList.add('hidden');
+            }
+        }
+
+        function renderNav() {
+            const nav = document.getElementById('navCategories');
+            nav.innerHTML = '';
+            appData.categories.forEach(cat => {
+                const btn = document.createElement('div');
+                btn.className = `nav-item ${cat.id === activeCategoryId ? 'active' : ''}`;
+                btn.innerText = cat.name;
+                btn.onclick = () => {
+                    activeCategoryId = cat.id;
+                    renderNav();
+                    renderVisitorForm();
+                };
+                nav.appendChild(btn);
+            });
+        }
+
+        function renderVisitorForm() {
+            const cat = appData.categories.find(c => c.id === activeCategoryId);
+            const qContainer = document.getElementById('dynamicQuestions');
+            if (!cat) {
+                document.getElementById('currentCategoryTitle').innerText = "لا توجد أقسام حالياً";
+                qContainer.innerHTML = '';
+                return;
+            }
+            document.getElementById('currentCategoryTitle').innerText = cat.name;
+            qContainer.innerHTML = '';
+            cat.questions.forEach((q, index) => {
+                qContainer.innerHTML += `
+                    <div class="form-group">
+                        <label>${q}</label>
+                        <textarea id="ans_${index}" rows="2" required placeholder="إجابتك..."></textarea>
+                    </div>
+                `;
+            });
+        }
+
+        async function submitTicket(e) {
+            e.preventDefault();
+            const cat = appData.categories.find(c => c.id === activeCategoryId);
+            if (!cat) return;
+            const user = document.getElementById('discordUser').value.trim();
+            const answers = cat.questions.map((q, idx) => ({
+                question: q,
+                answer: document.getElementById(`ans_${idx}`).value.trim()
+            }));
+
+            const ticket = {
+                id: Date.now(),
+                categoryName: cat.name,
+                user: user,
+                answers: answers,
+                status: 'pending',
+                date: new Date().toLocaleString('ar-SA')
+            };
+
+            appData.tickets.unshift(ticket);
+            saveData();
+
+            if (cat.webhook && cat.webhook.startsWith('http')) {
+                const fields = answers.map(a => ({ name: a.question, value: a.answer || "-", inline: false }));
+                try {
+                    await fetch(cat.webhook, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            embeds: [{
+                                title: `📩 طلب جديد: ${cat.name}`,
+                                color: parseInt((appData.primaryColor || '#7c3aed').replace('#', ''), 16),
+                                fields: [
+                                    { name: "المتقدم", value: user, inline: true },
+                                    ...fields
+                                ],
+                                footer: { text: `${appData.siteName} • بانتظار المراجعة` }
+                            }]
+                        })
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            alert("✅ تم إرسال طلبك بنجاح!");
+            document.getElementById('ticketForm').reset();
+        }
+
+        let adminPromptOpen = false;
+        function openAdminModal() {
+            if (adminPromptOpen) return;
+            adminPromptOpen = true;
+            const code = prompt("أدخل رمز المالك:");
+            adminPromptOpen = false;
+
+            if (code && appData.owners.includes(code.trim())) {
+                document.getElementById('visitorView').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                renderAdminTickets();
+                renderAdminCategories();
+                renderSettings();
+            } else if (code !== null) {
+                alert("❌ الرمز غير صحيح");
+            }
+            if (window.location.hash === '#owner') {
+                history.replaceState(null, null, ' ');
+            }
+        }
+
+        const titleEl = document.getElementById('displaySiteName');
+        let pressTimer;
+        ['touchstart', 'mousedown'].forEach(evt => {
+            titleEl.addEventListener(evt, () => {
+                pressTimer = setTimeout(openAdminModal, 1400);
+            });
+        });
+        ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(evt => {
+            titleEl.addEventListener(evt, () => clearTimeout(pressTimer));
+        });
+
+        if (window.location.hash === '#owner') {
+            setTimeout(openAdminModal, 200);
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('visitorView').classList.remove('hidden');
+            renderNav();
+            renderVisitorForm();
+        }
+
+        function switchAdminTab(el, tabName) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            ['tickets', 'categories', 'settings'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        }
+
+        function renderAdminTickets() {
+            const list = document.getElementById('ticketsList');
+            if (appData.tickets.length === 0) {
+                list.innerHTML = '<p style="color:var(--text-muted); text-align:center;">لا توجد طلبات حتى الآن.</p>';
+                return;
+            }
+            list.innerHTML = appData.tickets.map(t => `
+                <div class="card" style="background:var(--bg-dark); padding:15px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <strong>${t.categoryName} - (${t.user})</strong>
+                        <span class="status-badge status-${t.status}">
+                            ${t.status === 'pending' ? 'قيد المراجعة' : t.status === 'accepted' ? 'مقبول ✅' : 'مرفوض ❌'}
+                        </span>
+                    </div>
+                    ${t.answers.map(a => `<p style="font-size:0.85rem; margin-bottom:5px;"><span style="color:var(--text-muted);">${a.question}:</span> ${a.answer}</p>`).join('')}
+                    <div style="display:flex; gap:8px; margin-top:12px;">
+                        <button class="btn btn-success btn-small" onclick="setTicketStatus(${t.id}, 'accepted')">موافقة</button>
+                        <button class="btn btn-danger btn-small" onclick="setTicketStatus(${t.id}, 'rejected')">رفض</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setTicketStatus(id, status) {
+            const ticket = appData.tickets.find(t => t.id === id);
+            if (ticket) {
+                ticket.status = status;
+                saveData();
+                renderAdminTickets();
+            }
+        }
+
+        function renderAdminCategories() {
+            const container = document.getElementById('adminCategoriesList');
+            container.innerHTML = appData.categories.map(cat => `
+                <div class="card" style="background:var(--bg-dark); padding:15px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <input type="text" value="${cat.name}" onchange="editCatName(${cat.id}, this.value)" style="font-weight:bold; width:65%;">
+                        <button class="btn btn-danger btn-small" onclick="deleteCategory(${cat.id})">حذف القائمة</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="font-size:0.8rem; color:var(--text-muted);">رابط Webhook روم الديسكورد لهذا القسم:</label>
+                        <input type="text" value="${cat.webhook || ''}" placeholder="https://discord.com/api/webhooks/..." onchange="editCatWebhook(${cat.id}, this.value)">
+                    </div>
+
+                    <label style="font-size:0.85rem;">الأسئلة:</label>
+                    ${cat.questions.map((q, qIdx) => `
+                        <div class="list-item">
+                            <span style="font-size:0.85rem;">${q}</span>
+                            <button class="btn btn-danger btn-small" onclick="deleteQuestion(${cat.id}, ${qIdx})">حذف</button>
+                        </div>
+                    `).join('')}
+
+                    <div style="display:flex; gap:8px; margin-top:8px;">
+                        <input type="text" id="newQ_${cat.id}" placeholder="اكتب سؤال جديد...">
+                        <button class="btn btn-small" onclick="addQuestion(${cat.id})">+ سؤال</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addCategory() {
+            const name = document.getElementById('newCatName').value.trim();
+            if (!name) return;
+            appData.categories.push({ id: Date.now(), name, webhook: "", questions: ["اكتب تفاصيلك هنا"] });
+            document.getElementById('newCatName').value = '';
+            saveData();
+            renderAdminCategories();
+        }
+
+        function editCatName(id, newName) {
+            const cat = appData.categories.find(c => c.id === id);
+            if (cat && newName.trim()) { cat.name = newName.trim(); saveData(); }
+        }
+
+        function editCatWebhook(id, url) {
+            const cat = appData.categories.find(c => c.id === id);
+            if (cat) { cat.webhook = url.trim(); saveData(); }
+        }
+
+        function deleteCategory(id) {
+            if (confirm("متأكد تبي تحذف هذه القائمة؟")) {
+                appData.categories = appData.categories.filter(c => c.id !== id);
+                if (activeCategoryId === id) activeCategoryId = appData.categories[0]?.id || null;
+                saveData();
+                renderAdminCategories();
+            }
+        }
+
+        function addQuestion(catId) {
+            const input = document.getElementById(`newQ_${catId}`);
+            if (!input.value.trim()) return;
+            const cat = appData.categories.find(c => c.id === catId);
+            cat.questions.push(input.value.trim());
+            saveData();
+            renderAdminCategories();
+        }
+
+        function deleteQuestion(catId, qIdx) {
+            const cat = appData.categories.find(c => c.id === catId);
+            cat.questions.splice(qIdx, 1);
+            saveData();
+            renderAdminCategories();
+        }
+
+        function renderSettings() {
+            document.getElementById('editSiteName').value = appData.siteName || '';
+            document.getElementById('editBannerUrl').value = appData.bannerUrl || '';
+            document.getElementById('editAvatarUrl').value = appData.avatarUrl || '';
+            document.getElementById('editPrimaryColor').value = appData.primaryColor || '#7c3aed';
+            const ownersDiv = document.getElementById('ownersList');
+            ownersDiv.innerHTML = appData.owners.map((code, idx) => `
+                <div class="list-item">
+                    <span>مالك #${idx + 1} — الرمز: <strong>${code}</strong></span>
+                    ${idx > 0 ? `<button class="btn btn-danger btn-small" onclick="removeOwner(${idx})">إزالة</button>` : '<span style="font-size:0.8rem; color:var(--text-muted);">المالك الأساسي</span>'}
+                </div>
+            `).join('');
+        }
+
+        function updateSettings() {
+            const nameVal = document.getElementById('editSiteName').value.trim();
+            appData.siteName = nameVal || "بوابة التقديمات";
+            appData.bannerUrl = document.getElementById('editBannerUrl').value.trim();
+            appData.avatarUrl = document.getElementById('editAvatarUrl').value.trim();
+            appData.primaryColor = document.getElementById('editPrimaryColor').value;
+            saveData();
+        }
+
+        function addOwner() {
+            const code = document.getElementById('newOwnerCode').value.trim();
+            if (!code || appData.owners.includes(code)) return;
+            appData.owners.push(code);
+            document.getElementById('newOwnerCode').value = '';
+            saveData();
+            renderSettings();
+        }
+
+        function removeOwner(idx) {
+            appData.owners.splice(idx, 1);
+            saveData();
+            renderSettings();
+        }
+
+        applyTheme();
+        renderNav();
+        renderVisitorForm();
+    </script>
+</body>
+</html>
